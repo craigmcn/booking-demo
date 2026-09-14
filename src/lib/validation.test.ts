@@ -119,11 +119,11 @@ describe("validatePhone", () => {
     expect(validatePhone("123")).toMatch(/doesn't look right/);
   });
 
-  it("accepts a formatted US number", () => {
-    expect(validatePhone("(203) 555-0142")).toBeNull();
+  it("accepts a formatted number", () => {
+    expect(validatePhone("(250) 555-0142")).toBeNull();
   });
 
   it("accepts a plain digit string", () => {
-    expect(validatePhone("2035550142")).toBeNull();
+    expect(validatePhone("2505550142")).toBeNull();
   });
 });

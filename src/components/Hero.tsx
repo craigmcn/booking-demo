@@ -21,7 +21,7 @@ export function Hero() {
       />
       <div className="relative mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
         <p className="text-sm font-medium tracking-[0.2em] text-cream-dim uppercase">
-          Kestrel Ave, Ridgefield
+          {restaurant.locationLabel}
         </p>
         <h1 className="mt-4 font-display text-5xl leading-[1.05] sm:text-7xl">
           {restaurant.name}

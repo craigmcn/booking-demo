@@ -1,9 +1,10 @@
 export const restaurant = {
   name: "Tomlin's",
-  tagline: "A small chophouse on Kestrel Ave.",
-  address: "214 Kestrel Ave, Ridgefield, CT 06877",
-  phone: "(203) 555-0142",
-  email: "hello@tomlins-ridgefield.com",
+  tagline: "A small chophouse on Fort Street.",
+  locationLabel: "Fort Street, Victoria",
+  address: "614 Fort Street, Victoria, BC V8W 1G9",
+  phone: "(250) 555-0142",
+  email: "hello@tomlins-victoria.com",
   hours: [
     { days: "Tuesday – Thursday", time: "5:00 – 10:00 pm" },
     { days: "Friday – Saturday", time: "5:00 – 11:00 pm" },
