@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Libre Franklin", -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #241a15;
+  --color-ink-soft: #4a382e;
+  --color-cream: #f4ede1;
+  --color-cream-dim: #e8ddce;
+  --color-rust: #a8492c;
+  --color-rust-dark: #7c3520;
+  --color-olive: #6b7256;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
