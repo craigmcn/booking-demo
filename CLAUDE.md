@@ -23,6 +23,13 @@ multi-step reservation flow that writes to Firestore. See README.md for setup/co
 - **Firestore stub flag** rather than a Firebase emulator: keeps CI/local-demo setup to one
   env var, no emulator process to manage. Real writes are exercised manually against a real
   Firebase project by whoever populates `.env`.
+- **Firebase project `booking-demo-craigmcn`**, database in `northamerica-northeast1`
+  (Canadian data for a Victoria-area pitch). Netlify holds the six `VITE_FIREBASE_*` vars.
+- **`firestore.rules` is the only guard** on browser writes: create-only, exact field set,
+  bounds matching the form, no reads. Keep `ContactStep`'s `maxLength`s, `maxPartySize`
+  and `types.ts` in step with it. Deploy with
+  `npx firebase-tools deploy --only firestore:rules` (the global `firebase` CLI crashes on
+  Node 26). Clean up test bookings with `npx firebase-tools firestore:delete reservations/<id> --force`.
 - **Dual build output** (`build:netlify`): root build for the Netlify site, `/booking-demo/`-based
   build for `https://www.craigmcn.com/booking-demo/` (status-200 proxy in craigmcnaughton's
   `netlify.toml`), matching every other repo in this portfolio. No GitHub Pages.
