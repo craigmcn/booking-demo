@@ -7,7 +7,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: "html",
   use: {
-    baseURL: "http://localhost:3170",
+    baseURL: "http://localhost:3160",
     trace: "on-first-retry",
   },
   projects: [
@@ -18,7 +18,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "yarn dev",
-    url: "http://localhost:3170",
+    url: "http://localhost:3160",
     reuseExistingServer: !process.env.CI,
     // No live Firebase project is configured in this environment — the e2e test
     // exercises the full reservation flow against the in-app Firestore stub.

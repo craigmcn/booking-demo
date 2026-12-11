@@ -24,7 +24,7 @@ repos in this portfolio.
 
 ```sh
 yarn install
-yarn dev          # http://localhost:3170
+yarn dev          # http://localhost:3160
 ```
 
 ### Firebase setup (for real persistence)
@@ -50,7 +50,7 @@ test — no real Firebase credentials are configured in that environment.
 ```sh
 yarn dev            # dev server
 yarn build           # production build → dist/
-yarn build:netlify   # dual build → netlify/ (root) + netlify/booking-demo/ (GitHub Pages)
+yarn build:netlify   # dual build → netlify/ (root) + netlify/booking-demo/ (craigmcn.com/booking-demo/)
 yarn test --run      # unit/component tests (Vitest)
 yarn test:coverage   # unit tests with coverage
 yarn test:e2e        # Playwright e2e (starts its own dev server, stubbed Firestore)
