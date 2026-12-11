@@ -16,12 +16,19 @@
       rel="stylesheet"
     />
 
+    <!--
+      Redirects /booking-demo to /booking-demo/ so the router's basename matches. It avoids
+      %BASE_URL% so both builds ship one script body, which the CSP allows by a single hash.
+    -->
     <script>
-      // Redirect /booking-demo → /booking-demo/ so BrowserRouter basename matching works.
-      // %BASE_URL% is replaced by Vite at build time ("/" for Netlify, "/booking-demo/" for GitHub Pages).
-      if (location.pathname === "%BASE_URL%".replace(/\/$/, "")) {
-        location.replace("%BASE_URL%" + location.search + location.hash);
-      }
+      (() =>
+        !window.location.pathname.endsWith("/") &&
+        window.location.replace(
+          window.location.pathname +
+            "/" +
+            window.location.search +
+            window.location.hash,
+        ))();
     </script>
   </head>
   <body>

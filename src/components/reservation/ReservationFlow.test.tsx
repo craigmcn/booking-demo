@@ -2,6 +2,7 @@ import { createElement, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { axe } from "vitest-axe";
 import { ReservationFlow } from "./ReservationFlow";
 
 vi.mock("../../lib/reservations", () => ({
@@ -58,17 +59,23 @@ function nextOpenDate(): string {
 describe("ReservationFlow", () => {
   it("blocks progress until the current step is valid", async () => {
     const user = userEvent.setup();
-    render(<ReservationFlow />);
+    const { container } = render(<ReservationFlow />);
 
     await user.click(screen.getByRole("button", { name: /continue/i }));
     await user.click(screen.getByRole("button", { name: /continue/i }));
 
     expect(screen.getAllByRole("alert")[0]).toHaveTextContent(/choose a date/i);
+    expect(await axe(container)).toHaveNoViolations();
   });
 
+  // Each step mounts different form controls, so axe runs on every one.
   it("walks through the full happy path and shows a confirmation", async () => {
     const user = userEvent.setup();
-    render(<ReservationFlow />);
+    const { container } = render(<ReservationFlow />);
+    const expectAccessible = async () =>
+      expect(await axe(container)).toHaveNoViolations();
+
+    await expectAccessible();
 
     await user.click(screen.getByRole("button", { name: /continue/i }));
 
@@ -78,13 +85,16 @@ describe("ReservationFlow", () => {
     fireEvent.change(screen.getByLabelText("Time"), {
       target: { value: "18:30" },
     });
+    await expectAccessible();
     await user.click(screen.getByRole("button", { name: /continue/i }));
 
     await user.type(screen.getByLabelText("Name"), "Priya Nair");
     await user.type(screen.getByLabelText("Email"), "priya@example.com");
     await user.type(screen.getByLabelText("Phone"), "2035550142");
+    await expectAccessible();
     await user.click(screen.getByRole("button", { name: /continue/i }));
 
+    await expectAccessible();
     await user.click(
       screen.getByRole("button", { name: /confirm reservation/i }),
     );
@@ -93,5 +103,6 @@ describe("ReservationFlow", () => {
       await screen.findByTestId("reservation-confirmed"),
     ).toBeInTheDocument();
     expect(screen.getByText(/DEMO-TEST01/)).toBeInTheDocument();
+    await expectAccessible();
   });
 });
