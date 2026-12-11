@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [tailwindcss(), react()],
   server: {
-    port: 3170,
+    port: 3160,
   },
   test: {
     environment: "happy-dom",

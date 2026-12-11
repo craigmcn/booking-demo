@@ -23,5 +23,11 @@ multi-step reservation flow that writes to Firestore. See README.md for setup/co
 - **Firestore stub flag** rather than a Firebase emulator: keeps CI/local-demo setup to one
   env var, no emulator process to manage. Real writes are exercised manually against a real
   Firebase project by whoever populates `.env`.
-- **Dual build output** (`build:netlify`): root build for Netlify, `/booking-demo/`-based
-  build for GitHub Pages, matching every other repo in this portfolio.
+- **Dual build output** (`build:netlify`): root build for the Netlify site, `/booking-demo/`-based
+  build for `https://www.craigmcn.com/booking-demo/` (status-200 proxy in craigmcnaughton's
+  `netlify.toml`), matching every other repo in this portfolio. No GitHub Pages.
+- **Tailwind instead of albertcss** (intentional exception to the standard stack): the
+  freelance portfolio plan picks Tailwind because marketplace clients recognise it.
+- **Strict CSP** in `netlify.toml`: the inline redirect script in `index.html` is allowed by
+  hash (`src/securityHeaders.test.ts` catches drift); Google Fonts and Firestore are the
+  only cross-origin allowances.

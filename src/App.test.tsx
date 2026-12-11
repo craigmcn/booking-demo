@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { axe } from "vitest-axe";
 import App from "./App";
 
 describe("App", () => {
+  it("has no detectable accessibility violations", async () => {
+    const { container } = render(<App />);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   it("renders the restaurant name and the reservation flow entry point", () => {
     render(<App />);
     expect(
