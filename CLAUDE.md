@@ -30,6 +30,11 @@ multi-step reservation flow that writes to Firestore. See README.md for setup/co
   and `types.ts` in step with it. Deploy with
   `npx firebase-tools deploy --only firestore:rules` (the global `firebase` CLI crashes on
   Node 26). Clean up test bookings with `npx firebase-tools firestore:delete reservations/<id> --force`.
+- **The API key restriction doesn't protect Firestore.** The browser key is
+  referrer-restricted (`www.craigmcn.com`, the Netlify site and its previews,
+  `localhost:3160`), but Firestore never checks the key: requests with no key or a fake
+  one get the same rules response. The restriction only limits the key's other Firebase
+  APIs. Limiting Firestore writes to this site would need App Check (reCAPTCHA).
 - **Dual build output** (`build:netlify`): root build for the Netlify site, `/booking-demo/`-based
   build for `https://www.craigmcn.com/booking-demo/` (status-200 proxy in craigmcnaughton's
   `netlify.toml`), matching every other repo in this portfolio. No GitHub Pages.

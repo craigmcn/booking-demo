@@ -47,6 +47,13 @@ The reservation form writes to Firestore. The live demo uses the
 For the deployed site, set the same six `VITE_FIREBASE_*` variables in the
 Netlify site's environment variables; Vite bakes them into the build.
 
+The Firebase API key ships in the browser bundle, which is expected: it
+identifies the project and isn't a secret. Firestore doesn't check it, so
+`firestore.rules` is what protects the data. Restricting the key to your sites
+(Google Cloud's **APIs & Services → Credentials**, using whole origins such as
+`https://example.com/*` and `http://localhost:3160/*`) only limits its other
+Firebase APIs. To stop other sites writing to Firestore, add App Check.
+
 **Without a `.env`**, the app still runs — reservation submission just no-ops
 against a real backend and will throw a clear error if you actually try to
 submit. Set `VITE_USE_RESERVATION_STUB=true` in `.env` (or leave it as set by
