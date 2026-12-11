@@ -26,8 +26,9 @@ multi-step reservation flow that writes to Firestore. See README.md for setup/co
 - **Firebase project `booking-demo-craigmcn`**, database in `northamerica-northeast1`
   (Canadian data for a Victoria-area pitch). Netlify holds the six `VITE_FIREBASE_*` vars.
 - **`firestore.rules` is the only guard** on browser writes: create-only, exact field set,
-  bounds matching the form, no reads. Keep `ContactStep`'s `maxLength`s, `maxPartySize`
-  and `types.ts` in step with it. Deploy with
+  bounds matching the form, no reads. Form limits live in `src/data/reservationLimits.ts`;
+  `src/firestoreRules.test.ts` fails if the rules' field list, party size or length caps
+  drift from it, `maxPartySize` or `types.ts`. Deploy with
   `npx firebase-tools deploy --only firestore:rules` (the global `firebase` CLI crashes on
   Node 26). Clean up test bookings with `npx firebase-tools firestore:delete reservations/<id> --force`.
 - **The API key restriction doesn't protect Firestore.** The browser key is

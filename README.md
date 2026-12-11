@@ -35,7 +35,9 @@ The reservation form writes to Firestore. The live demo uses the
 
 1. Create a Firebase project at <https://console.firebase.google.com>, create a
    Firestore database, and register a web app.
-2. Deploy the security rules: `npx firebase-tools deploy --only firestore:rules`.
+2. Deploy the security rules:
+   `npx firebase-tools deploy --only firestore:rules --project <your-project-id>`
+   (`.firebaserc` defaults to the live demo's project, which you can't deploy to).
    `firestore.rules` only lets the browser create well-formed bookings; nothing
    can be read, changed or deleted from the client. Don't use Firestore's "test
    mode", which leaves the whole database open.
