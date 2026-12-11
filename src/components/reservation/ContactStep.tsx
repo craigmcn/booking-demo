@@ -1,4 +1,5 @@
 import type { ReservationDetails } from "../../types";
+import { FIELD_MAX_LENGTH } from "../../data/reservationLimits";
 import { Field, inputClasses } from "./Field";
 
 type ContactErrors = Partial<
@@ -26,6 +27,7 @@ export function ContactStep({
         <Field label="Name" htmlFor="res-name" error={errors.name}>
           <input
             id="res-name"
+            maxLength={FIELD_MAX_LENGTH.name}
             type="text"
             autoComplete="name"
             value={details.name}
@@ -36,6 +38,7 @@ export function ContactStep({
         <Field label="Email" htmlFor="res-email" error={errors.email}>
           <input
             id="res-email"
+            maxLength={FIELD_MAX_LENGTH.email}
             type="email"
             autoComplete="email"
             value={details.email}
@@ -46,6 +49,7 @@ export function ContactStep({
         <Field label="Phone" htmlFor="res-phone" error={errors.phone}>
           <input
             id="res-phone"
+            maxLength={FIELD_MAX_LENGTH.phone}
             type="tel"
             autoComplete="tel"
             value={details.phone}
@@ -56,6 +60,7 @@ export function ContactStep({
         <Field label="Notes (optional)" htmlFor="res-notes">
           <textarea
             id="res-notes"
+            maxLength={FIELD_MAX_LENGTH.notes}
             rows={3}
             placeholder="Allergies, a high chair, celebrating something — let us know."
             value={details.notes}

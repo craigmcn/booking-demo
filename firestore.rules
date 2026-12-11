@@ -1,0 +1,26 @@
+rules_version = '2';
+
+// The public site writes bookings straight from the browser, so the rules are the
+// only guard: create-only, exact field set, the same bounds as the form, and
+// nothing is readable (the confirmation screen only needs the new document's id).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reservations/{reservationId} {
+      allow create: if isValidReservation(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    function isValidReservation(r) {
+      return r.keys().hasOnly(['partySize', 'date', 'time', 'name', 'email', 'phone', 'notes', 'createdAt'])
+        && r.keys().hasAll(['partySize', 'date', 'time', 'name', 'email', 'phone', 'notes', 'createdAt'])
+        && r.partySize is int && r.partySize >= 1 && r.partySize <= 10
+        && r.date is string && r.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && r.time is string && r.time.matches('^[0-9]{2}:[0-9]{2}$')
+        && r.name is string && r.name.size() >= 1 && r.name.size() <= 100
+        && r.email is string && r.email.size() <= 254 && r.email.matches('^[^@\\s]+@[^@\\s]+$')
+        && r.phone is string && r.phone.size() >= 1 && r.phone.size() <= 30
+        && r.notes is string && r.notes.size() <= 500
+        && r.createdAt == request.time;
+    }
+  }
+}
