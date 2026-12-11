@@ -5,6 +5,7 @@ type ContactErrors = Partial<
   Pick<ReservationDetails, "name" | "email" | "phone">
 >;
 
+// maxLength values mirror firestore.rules, which rejects longer fields outright.
 export function ContactStep({
   details,
   onChange,
@@ -26,6 +27,7 @@ export function ContactStep({
         <Field label="Name" htmlFor="res-name" error={errors.name}>
           <input
             id="res-name"
+            maxLength={100}
             type="text"
             autoComplete="name"
             value={details.name}
@@ -36,6 +38,7 @@ export function ContactStep({
         <Field label="Email" htmlFor="res-email" error={errors.email}>
           <input
             id="res-email"
+            maxLength={254}
             type="email"
             autoComplete="email"
             value={details.email}
@@ -46,6 +49,7 @@ export function ContactStep({
         <Field label="Phone" htmlFor="res-phone" error={errors.phone}>
           <input
             id="res-phone"
+            maxLength={30}
             type="tel"
             autoComplete="tel"
             value={details.phone}
@@ -56,6 +60,7 @@ export function ContactStep({
         <Field label="Notes (optional)" htmlFor="res-notes">
           <textarea
             id="res-notes"
+            maxLength={500}
             rows={3}
             placeholder="Allergies, a high chair, celebrating something — let us know."
             value={details.notes}
